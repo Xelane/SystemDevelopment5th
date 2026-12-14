@@ -161,6 +161,17 @@ class TestDivision:
         # Assert
         assert result == expected
 
+    def test_divide_by_zero_raises(self):
+        """Test dividing by zero raises ValueError."""
+        # Arrange
+        calc = Calculator()
+        a = 10
+        b = 0
+
+        # Act & Assert
+        with pytest.raises(ValueError):
+            calc.divide(a, b)
+
 
 class TestInvalidInput:
     """Tests for inputs outside the valid range."""
