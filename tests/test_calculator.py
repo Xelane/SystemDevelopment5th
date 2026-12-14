@@ -107,6 +107,20 @@ class TestAddition:
         # Assert
         assert result == pytest.approx(expected)
 
+    def test_add_max_and_min_values(self):
+        """Test adding MAX_VALUE and MIN_VALUE, which are inside the valid range."""
+        # Arrange
+        calc = Calculator()
+        a = 1000000
+        b = -1000000
+        expected = 0
+
+        # Act
+        result = calc.add(a, b)
+
+        # Assert
+        assert result == expected
+
 
 class TestSubtraction:
     """Tests for the subtract method."""
