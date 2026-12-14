@@ -160,3 +160,51 @@ class TestDivision:
 
         # Assert
         assert result == expected
+
+
+class TestInvalidInput:
+    """Tests for inputs outside the valid range."""
+
+    def test_add_above_max_raises(self):
+        """Test add raises InvalidInputException when a is above MAX_VALUE."""
+        # Arrange
+        calc = Calculator()
+        a = 1000001
+        b = 1
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+
+    def test_subtract_below_min_raises(self):
+        """Test subtract raises InvalidInputException when a is below MIN_VALUE."""
+        # Arrange
+        calc = Calculator()
+        a = -1000001
+        b = 1
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.subtract(a, b)
+
+    def test_multiply_above_max_raises(self):
+        """Test multiply raises InvalidInputException when b is above MAX_VALUE."""
+        # Arrange
+        calc = Calculator()
+        a = 1
+        b = 1000001
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.multiply(a, b)
+
+    def test_divide_below_min_raises(self):
+        """Test divide raises InvalidInputException when b is below MIN_VALUE."""
+        # Arrange
+        calc = Calculator()
+        a = 1
+        b = -1000001
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.divide(a, b)
